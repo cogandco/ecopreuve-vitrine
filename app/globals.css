@@ -96,7 +96,7 @@ a{color:inherit}
 .fig-list a{display:block;margin-top:4px}
 .dark .fine{color:var(--muted);margin-top:28px;max-width:52rem}
 
-/* tarifs */
+/* ancien bloc tarifs */
 .prices{margin-top:64px;border-top:1px solid var(--line)}
 .prices .p{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
 .prices .p b{font-weight:500;font-size:1.35rem;display:block}
@@ -189,3 +189,52 @@ footer h2{font-size:1rem;font-weight:600;color:var(--onblack);margin-bottom:12px
 .legal-page ul{padding-left:1.2rem;display:grid;gap:4px}
 .legal-page a{color:var(--red)}
 .legal-page .maj{color:var(--grey);font-size:.85rem;margin-top:40px}
+
+/* pilote */
+.pilot-band{display:flex;justify-content:space-between;align-items:center;gap:48px}
+.pilot-band .sub{margin-top:20px;font-size:1.2rem;color:#d2d2d7;font-weight:300;max-width:40rem}
+.pilot-band .btn{flex-shrink:0}
+/* score */
+.chain{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.chain li{border:1px solid var(--line);padding:10px 16px;font-size:.92rem;color:var(--onblack)}
+.chain li+li::before{content:"›";color:var(--red-light);margin-right:14px;margin-left:-6px}
+.warn{padding-top:18px;color:var(--red-light);font-size:.95rem}
+/* faq */
+.faq-band{padding:110px 0;border-top:1px solid #e5e5e5}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.4vw,4rem);line-height:.98;margin-top:14px;letter-spacing:-.01em}
+.faq h2 i{font-style:italic}
+.faq-list{border-top:1px solid var(--ink)}
+.faq-list details{border-bottom:1px solid #d9d9d9;padding:20px 0}
+.faq-list summary{cursor:pointer;font-weight:500;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--red);font-weight:400}
+.faq-list details[open] summary::after{content:"–"}
+.faq-list p{margin-top:12px;color:#333;font-size:1rem;line-height:1.65;max-width:40rem}
+/* teaser belgique */
+.be-teaser{padding:40px 0;border-top:1px solid #e5e5e5}
+.be-teaser-in{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.be-teaser p{color:#222;max-width:44rem}
+.btn-dark{background:var(--ink)}
+.btn-dark:hover{background:#000}
+/* belgique */
+.be-hero{position:relative;background:var(--black);color:#fff;padding-bottom:110px}
+.be-mast{position:relative;color:#fff}
+.be-mast a{text-decoration:none}
+.be-hero-in{padding-top:110px}
+.be-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,6.6rem);line-height:.94;letter-spacing:-.015em}
+.be-hero h1 i{font-style:italic}
+.be-lead{margin-top:34px;max-width:40rem;font-size:1.15rem;line-height:1.6;color:#e6e6e6;font-weight:300}
+.be-cta{margin-top:40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.be-link{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.be-photo{min-height:0}
+.be-photo .spread-img{min-height:520px}
+@media (max-width:900px){
+ .pilot-band,.be-teaser-in{flex-direction:column;align-items:flex-start;gap:28px}
+ .faq{grid-template-columns:1fr;gap:36px}
+ .faq-band{padding:72px 0}
+ .be-hero-in{padding-top:56px}
+ .be-hero{padding-bottom:64px}
+ .be-photo .spread-img{min-height:0}
+ .chain li+li::before{margin-right:10px}
+}

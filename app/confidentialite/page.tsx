@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Politique de confidentialité — Éco-Preuve" };
+export const metadata: Metadata = { title: "Politique de confidentialité - Éco-Preuve" };
 
 export default function Confidentialite() {
   return (
@@ -11,7 +11,7 @@ export default function Confidentialite() {
 
       <h2>Responsable du traitement</h2>
       <p>
-        COQUAZ SAS, Lieu-dit Fortassin l’Oustaou, 32300 Moncassin, France —{" "}
+        COQUAZ SAS, Lieu-dit Fortassin l’Oustaou, 32300 Moncassin, France,{" "}
         <a href="mailto:contact@ecopreuve.fr">contact@ecopreuve.fr</a>.
       </p>
 
@@ -27,15 +27,14 @@ export default function Confidentialite() {
       <h2>Données collectées</h2>
       <ul>
         <li>nom et adresse e-mail ;</li>
-        <li>type d’événement, taille (jauge estimée) et ville ;</li>
-        <li>votre réponse sur le prix envisagé ;</li>
+        <li>type d’événement, taille (jauge estimée), ville et page d’inscription (France ou Belgique) ;</li>
         <li>la date de votre consentement.</li>
       </ul>
 
       <h2>Destinataires et sous-traitants</h2>
       <ul>
-        <li>Vercel Inc. — hébergement du site et traitement de l’envoi du formulaire ;</li>
-        <li>Supabase Inc. — stockage des données, serveurs situés dans l’Union européenne (Irlande).</li>
+        <li>Vercel Inc. : hébergement du site et traitement de l’envoi du formulaire ;</li>
+        <li>Supabase Inc. : stockage des données, serveurs situés dans l’Union européenne (Irlande).</li>
       </ul>
 
       <h2>Durée de conservation</h2>

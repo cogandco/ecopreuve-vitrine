@@ -1,4 +1,4 @@
--- 020_waitlist.sql — Liste d'attente Éco-Preuve (formulaire www.ecopreuve.fr)
+-- 020_waitlist.sql : Liste d'attente Éco-Preuve (formulaire www.ecopreuve.fr)
 -- À exécuter manuellement sur le projet Supabase eco-preuve, après validation.
 -- Écriture uniquement via la route serveur /api/liste (clé secrète, contourne RLS).
 -- RLS activé, aucune policy : anon et authenticated n'ont aucun accès.
@@ -11,13 +11,12 @@ create table if not exists public.waitlist (
   type_evenement   text not null check (type_evenement in ('festival','concert','foire','sport','reception','prestataire','autre')),
   taille           text not null check (taille in ('moins-1000','1000-5000','plus-5000','nsp')),
   ville            text not null check (char_length(ville) between 1 and 120),
-  paiement         text not null check (paiement in ('oui-49','oui-99','oui-149','peut-etre','non')),
   consentement     boolean not null check (consentement = true),
   consentement_at  timestamptz not null default now(),
-  source           text not null default 'www.ecopreuve.fr' check (char_length(source) <= 80)
+  source           text not null default 'www.ecopreuve.fr' check (source in ('www.ecopreuve.fr','www.ecopreuve.fr/be'))
 );
 
-comment on table public.waitlist is 'Inscriptions liste d''attente / pilote (www.ecopreuve.fr). Conservation 24 mois.';
+comment on table public.waitlist is 'Inscriptions liste d''attente / pilote (www.ecopreuve.fr et www.ecopreuve.fr/be). Conservation 24 mois.';
 
 create index if not exists waitlist_created_at_idx on public.waitlist (created_at desc);
 create index if not exists waitlist_email_idx on public.waitlist (lower(email));

@@ -5,7 +5,6 @@ export const runtime = "nodejs";
 const CHOIX = {
   type: ["festival", "concert", "foire", "sport", "reception", "prestataire", "autre"],
   taille: ["moins-1000", "1000-5000", "plus-5000", "nsp"],
-  paiement: ["oui-49", "oui-99", "oui-149", "peut-etre", "non"],
 } as const;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -42,22 +41,20 @@ export async function POST(req: Request) {
   const ville = texte(body.ville, 120);
   const type = texte(body.type, 40);
   const taille = texte(body.taille, 40);
-  const paiement = texte(body.paiement, 40);
 
-  if (!nom || !email || !ville || !type || !taille || !paiement) {
+  if (!nom || !email || !ville || !type || !taille) {
     return erreur("Merci de remplir tous les champs (longueur maximale respectée).");
   }
   if (!EMAIL.test(email)) return erreur("Adresse e-mail invalide.");
   if (!(CHOIX.type as readonly string[]).includes(type)) return erreur("Type d’événement invalide.");
   if (!(CHOIX.taille as readonly string[]).includes(taille)) return erreur("Taille invalide.");
-  if (!(CHOIX.paiement as readonly string[]).includes(paiement)) return erreur("Réponse sur le prix invalide.");
   if (body.consentement !== true) return erreur("Le consentement est obligatoire.");
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) {
     console.error("waitlist: SUPABASE_URL ou SUPABASE_SECRET_KEY manquant");
-    return erreur("Service momentanément indisponible.", 503);
+    return erreur("Service momentanément hors ligne.", 503);
   }
 
   const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/waitlist`, {
@@ -73,10 +70,9 @@ export async function POST(req: Request) {
       type_evenement: type,
       taille,
       ville,
-      paiement,
       consentement: true,
       consentement_at: new Date().toISOString(),
-      source: "www.ecopreuve.fr",
+      source: body.source === "be" ? "www.ecopreuve.fr/be" : "www.ecopreuve.fr",
     }),
     cache: "no-store",
   });

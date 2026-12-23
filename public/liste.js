@@ -10,7 +10,7 @@
     var f = new FormData(form);
     var data = {
       nom: f.get("nom"), email: f.get("email"), type: f.get("type"), taille: f.get("taille"),
-      ville: f.get("ville"), paiement: f.get("paiement"),
+      ville: f.get("ville"), source: form.dataset.source || "fr",
       consentement: form.consentement.checked === true, site_web: f.get("site_web") || ""
     };
     btn.disabled = true; dire("Envoi en cours…");

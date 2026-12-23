@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ecopreuve.fr"),
-  title: "Éco-Preuve — Le dossier de preuves déchets de vos événements",
+  title: "Éco-Preuve - Le dossier de preuves déchets de vos événements",
   description:
     "Éco-Preuve réunit photos géolocalisées et horodatées, pesées, factures et attestations de votre événement dans un rapport PDF pour la collectivité.",
   icons: { icon: { url: "/images/favicon.png", type: "image/png" } },

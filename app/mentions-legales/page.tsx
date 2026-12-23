@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Mentions légales — Éco-Preuve" };
+export const metadata: Metadata = { title: "Mentions légales - Éco-Preuve" };
 
 export default function MentionsLegales() {
   return (
