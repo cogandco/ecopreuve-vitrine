@@ -2,39 +2,27 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Éco-Preuve — Le tri de chantier qui paie, prêt pour vos appels d'offres",
+  metadataBase: new URL("https://www.ecopreuve.fr"),
+  title: "Éco-Preuve — Le dossier de preuves déchets de vos événements",
   description:
-    "Documentez le tri, le circuit court et la traçabilité de vos déchets de chantier, et générez vos preuves pour vos marchés publics et appels d'offres.",
-  icons: {
-    icon: { url: "/images/favicon.png", type: "image/png" },
-  },
+    "Éco-Preuve réunit photos géolocalisées et horodatées, pesées, factures et attestations de votre événement dans un rapport PDF pour la collectivité.",
+  icons: { icon: { url: "/images/favicon.png", type: "image/png" } },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body>
-        <noscript>
-          <style>{`.reveal { opacity: 1 !important; transform: none !important; }`}</style>
-        </noscript>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
